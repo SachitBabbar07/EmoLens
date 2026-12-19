@@ -13,23 +13,23 @@
 </p>
 
 <p align="center">
-  <a href="#-the-problem"><img src="https://img.shields.io/badge/Theme_3-Healthcare-8ecae6?style=for-the-badge&labelColor=1a1b2e" alt="Theme 3 — Healthcare" /></a>
-  <a href="#-tech-stack"><img src="https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16" /></a>
-  <a href="#-ai-architecture"><img src="https://img.shields.io/badge/Gemini_3.6_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini 3.6 Flash" /></a>
-  <a href="#-ai-architecture"><img src="https://img.shields.io/badge/LangGraph_JS-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph JS" /></a>
-  <a href="#-3d-body-mapping"><img src="https://img.shields.io/badge/React_Three_Fiber-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="React Three Fiber" /></a>
-  <a href="#-data--privacy"><img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
+  <a href="#the-problem"><img src="https://img.shields.io/badge/Theme_3-Healthcare-8ecae6?style=for-the-badge&labelColor=1a1b2e" alt="Theme 3 — Healthcare" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16" /></a>
+  <a href="#ai-architecture"><img src="https://img.shields.io/badge/Gemini_3.6_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini 3.6 Flash" /></a>
+  <a href="#ai-architecture"><img src="https://img.shields.io/badge/LangGraph_JS-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph JS" /></a>
+  <a href="#3d-body-mapping"><img src="https://img.shields.io/badge/React_Three_Fiber-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="React Three Fiber" /></a>
+  <a href="#data--privacy"><img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
 </p>
 
 <p align="center">
   <strong><a href="https://emo-lens-navy.vercel.app/">🚀 Live Demo</a></strong> · 
-  <a href="#-quick-start">Quick Start</a> · 
-  <a href="#-the-problem">The Problem</a> · 
-  <a href="#-how-it-works">How It Works</a> · 
-  <a href="#-features">Features</a> · 
-  <a href="#-tech-stack">Tech Stack</a> · 
-  <a href="#-ai-architecture">AI Architecture</a> · 
-  <a href="#-future-scope">Future Scope</a>
+  <a href="#quick-start">Quick Start</a> · 
+  <a href="#the-problem">The Problem</a> · 
+  <a href="#how-it-works">How It Works</a> · 
+  <a href="#features">Features</a> · 
+  <a href="#tech-stack">Tech Stack</a> · 
+  <a href="#ai-architecture">AI Architecture</a> · 
+  <a href="#future-scope">Future Scope</a>
 </p>
 
 ---
