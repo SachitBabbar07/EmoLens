@@ -384,23 +384,25 @@ emolens/
 
 ### Prerequisites
 
-- **Node.js** 18+
-- **npm** 9+
+- **Node.js** 22.13+ (22.x LTS) or 24.x LTS on a 64-bit system
+- **npm** 10.5.1 or later
 - A [Supabase](https://supabase.com) project (free tier)
 - A [Google AI Studio](https://aistudio.google.com) API key (free tier)
 - A [Groq](https://console.groq.com) API key (free tier)
 
+The locked Supabase and camera-controls dependencies require Node.js 22+, and the ESLint dependency tree requires at least Node.js 22.13 when using the 22.x line.
+
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/sachxx07/EmoLens.git
+git clone https://github.com/SachitBabbar07/EmoLens.git
 cd EmoLens
-npm install
+npm ci
 ```
 
 ### 2. Configure Environment
 
-Create a `.env.local` file in the project root:
+Create a `.env.local` file in the project root. Keep it out of version control; the service-role key and AI API keys must remain private and must not use the `NEXT_PUBLIC_` prefix:
 
 ```env
 # Supabase
@@ -418,6 +420,8 @@ GROQ_API_KEY=your_groq_api_key
 ```bash
 node scripts/migrate.mjs
 ```
+
+The script attempts to apply the schema. If it reports that direct SQL is unavailable and prints the SQL instead, run the printed migrations in order in your development Supabase project's SQL Editor before continuing. Check the migration output rather than assuming the command applied the schema.
 
 ### 4. Start Development Server
 
