@@ -118,8 +118,8 @@ EmoLens follows a clinically-informed, four-step flow that translates physical s
 
 ### Communication Cards
 - Exportable, shareable cards designed for non-verbal communication
-- Contains: emotion label, body signals, intensity level, validation message, and personalized coping strategies
-- Navigable via unique URLs — save and revisit any card
+- Contains: emotion label, intensity level, what helps, and a validation message
+- Share as text, copy to the clipboard, display full-screen, or save as a PNG with a local IndexedDB copy
 - Perfect for showing a teacher, parent, or therapist *"This is what's happening and what helps me"*
 
 ### Evidence-Based Coping Engine
@@ -130,10 +130,10 @@ EmoLens follows a clinically-informed, four-step flow that translates physical s
 
 ### Privacy-First Architecture
 - **"Try First, Save Later"** — fully functional without any account or sign-up
-- All data stored locally in IndexedDB by default
-- Optional Google OAuth via Supabase for cloud sync across devices
-- Supabase Row-Level Security ensures users can only access their own data
-- Zero PII required at any point
+- Local-first saving to IndexedDB; AI requests still leave the device
+- Optional Google OAuth via Supabase for cloud saving of dictionary entries and cards
+- Row-Level Security is configured in the database schema, with a separate read policy for shareable cards
+- Guest check-ins do not require an account; avoid entering identifying or sensitive personal details
 
 ---
 
@@ -296,7 +296,7 @@ The 3D body model is the centerpiece of EmoLens — designed so that a neurodive
     └──────────┬──────────┘
                │
     ┌──────────▼──────────┐
-    │    Supabase Cloud   │ ← Non-blocking push if authenticated
+    │    Supabase Cloud   │ ← Best-effort save if authenticated
     │    (PostgreSQL)     │
     └─────────────────────┘
 ```
@@ -311,7 +311,14 @@ The 3D body model is the centerpiece of EmoLens — designed so that a neurodive
 | `coping_log` | Effectiveness feedback on coping strategies |
 | `communication_cards` | Generated cards with emotion, helps, and validation |
 
-All tables protected by **Row-Level Security (RLS)** — users can only read/write their own data.
+The migration enables **Row-Level Security (RLS)** on these tables. Most policies are owner-scoped; communication cards marked shareable have a broader read policy. Local saving does not guarantee cloud synchronization.
+
+### Data flow and privacy limitations
+
+- **AI processing:** The check-in API receives body zones, sensations, intensity, optional context, and dictionary history even without sign-in. Mapping prompts include the formatted sensations and relevant dictionary patterns and are sent to Gemini or Groq. Coping and card generation also send selected emotions and related context to AI providers. Local-first storage is not the same as offline or on-device AI.
+- **Saving:** Dictionary entries and cards are saved locally, then a cloud save is attempted for authenticated users. Cloud-saved cards are marked shareable by the current implementation; do not assume they are private to the account.
+- **Sharing:** The Share button sends or copies card text; PNG files and copied text can be forwarded. The card page can also decode card content embedded in a URL. Treat such links as shared content, not as access-controlled private records.
+- **Demo use:** Use synthetic check-ins and non-identifying examples for demos. Review provider data handling, authentication and sharing policies, and test access with separate accounts before using real sensitive information. EmoLens is a prototype for emotional reflection, not a diagnostic or emergency response service.
 
 ---
 
